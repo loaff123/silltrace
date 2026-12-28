@@ -1,6 +1,6 @@
 # SillTrace
 
-[简体中文](#简体中文)
+[Open SillTrace](https://loaff123.github.io/silltrace/) · [简体中文](#简体中文)
 
 Point B sits at 0.15 m in the San Francisco Bay sample. At a hypothetical stage of 1.59 m, no path through the grid connects it to A. One centimetre higher, a route opens. Which cells would you check before trusting that result?
 
