@@ -1,0 +1,24 @@
+{
+  "blocked": 922,
+  "cases": 2064,
+  "cells_checked": 32386,
+  "deletion_fills": 17522,
+  "flat": 484,
+  "mismatches": 0,
+  "mutations_rejected": [
+    "wrong_off_path_level",
+    "missing_required",
+    "illegal_jump",
+    "longer_path"
+  ],
+  "negative": 1536,
+  "neighbors_4": 1032,
+  "neighbors_8": 1032,
+  "random_layouts": 1024,
+  "same_endpoint": 398,
+  "seed": 20261228,
+  "stage_fills": 10302,
+  "tied": 1512,
+  "unreachable": 354,
+  "with_required": 471
+}

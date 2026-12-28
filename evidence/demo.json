@@ -1,0 +1,14 @@
+{
+  "targetCm": 15,
+  "firstCm": 160,
+  "steps": 152,
+  "mandatory": 11,
+  "at159cm": {
+    "low": 10645,
+    "connected": 8920,
+    "isolated": 1725
+  },
+  "blocked": 4366,
+  "afterBlockCm": 166,
+  "eightCm": 158
+}

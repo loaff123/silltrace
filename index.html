@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SillTrace · Terrain connectivity</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<header><div class="wrap">
+<strong><svg viewBox="0 0 48 34" width="42" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M2 13Q12 13 17 6T31 6T46 13M2 21Q12 21 17 14T31 14T46 21M2 29Q12 29 17 22T31 22T46 29"/></svg>SillTrace</strong>
+<nav><button id="guide" data-t="Field guide|使用指南"></button><button id="lang">简体中文</button></nav>
+</div></header>
+<main class="wrap">
+<div class="title"><div><p class="tag" id="location"></p><h1 data-t="Terrain connectivity|地形连通性"></h1></div>
+<div class="tools"><button id="reset" data-t="Reset bay|还原样区"></button><button id="edit" data-t="Import grid|导入网格"></button><button class="primary" id="export" data-t="Export CSV ↓|导出 CSV ↓"></button></div></div>
+<p class="note" id="meta"></p>
+<div id="error" role="alert"></div>
+<div class="columns">
+<section>
+<div class="bar"><h2 data-t="Stage map|水位图"></h2><label><input type="checkbox" id="route" checked> <span data-t="First route|首次连通路径"></span></label></div>
+<div class="frame"><canvas id="map" tabindex="0" role="application" aria-describedby="keys" aria-label="Terrain"></canvas></div>
+<div class="legend"><span data-t="Connected|已连通"></span><span data-t="Isolated low|孤立低地"></span><span data-t="Higher|高地"></span><span data-t="Required|必经格"></span><span data-t="Excluded|排除格"></span></div>
+<div class="inspect">
+<div id="readout" role="status"></div>
+<div class="tools"><label><span data-t="Row|行"></span> <input id="row" type="number" min="1"></label><label><span data-t="Col|列"></span> <input id="col" type="number" min="1"></label><button id="go" data-t="Inspect|查看"></button></div></div>
+<div class="tools actions"><button id="target" data-t="Set target B|设为目标 B"></button><button id="source" data-t="Set source A|设为水源 A"></button><button id="block" data-t="Exclude cell|排除此格"></button></div>
+<p id="keys" data-t="Click or use arrow keys to inspect a cell. Enter sets B. The line shows a shortest route at first connection, even above the current stage.|点击或用方向键查看格点，按回车设置 B。连线表示首次连通时的一条最短路径，即使当前水位尚未连通。"></p>
+</section>
+<aside>
+<section>
+<div class="bar"><h2 data-t="Water stage|假设水位"></h2><output id="stageOut" for="stage"></output></div>
+<input id="stage" type="range" aria-label="Water stage">
+<div class="ticks"><span id="min"></span><span id="max"></span></div>
+<div class="meter"><i></i><i></i></div>
+<div class="stat"><span data-t="Source-connected cells|与水源连通"></span><b id="connected"></b></div>
+<div class="stat"><span data-t="Low but isolated|低于或等于水位但未连通"></span><b id="isolated"></b></div>
+<div class="stat"><span data-t="All cells at or below stage|不高于水位的格数"></span><b id="low"></b></div>
+<label class="check"><input id="diag" type="checkbox"> <span data-t="Allow diagonal links (8 neighbours)|允许斜向连通（八邻接）"></span></label>
+</section>
+<section>
+<div class="bar"><h2 data-t="A → B|A → B"></h2><span id="status" role="status"></span></div>
+<p class="tag" data-t="First connection|首次连通水位"></p>
+<div class="metric" id="first"></div>
+<div id="summary"></div>
+<div class="tools"><button id="jump" data-t="Set this stage|跳至此水位"></button><button id="below" data-t="1 cm below|低 1 厘米"></button></div>
+<hr>
+<div class="bar"><h3 data-t="Required cells|必经格"></h3><b id="num"></b></div>
+<p id="explain"></p>
+<select id="required" aria-label="Required cells"></select>
+<button class="primary wide" id="simulate"></button>
+<div id="delta" role="status"></div>
+</section>
+</aside>
+</div>
+<section class="bottom">
+<div class="bar"><h2 data-t="Route elevation|路径高程"></h2><span id="steps"></span></div>
+<canvas id="profile" role="img"></canvas>
+<p data-t="Orange diamonds mark cells present on every route at the first connecting stage. Endpoints are omitted. The blue line marks the selected stage.|橙色菱形标记首次连通水位下所有路径都要经过的格点，不含两端。蓝线表示当前水位。"></p>
+<div class="tools"><button id="input" data-t="Grid JSON ↓|网格 JSON ↓"></button><button id="asc"></button><button id="report" data-t="Analysis JSON ↓|分析 JSON ↓"></button></div>
+</section>
+</main>
+<footer class="wrap"><span data-t="Local computation · No uploads · Static terrain only|本地计算 · 不上传数据 · 仅分析静态地形"></span><a href="./LICENSE">MIT</a></footer>
+<dialog id="dialog"><form method="dialog"><button id="close" data-t="Close|关闭"></button></form><h2 id="heading"></h2><div id="guideText"></div>
+<div id="editor"><p data-t="Paste grid JSON or choose a file up to 8 MiB. Heights in integer cm. IDs start at zero, left to right from the top row. null masks a cell.|粘贴网格 JSON 或选择不超过 8 MiB 的文件。高程为整数厘米，编号从顶行左侧 0 开始，逐行递增。null 为掩膜。"></p><input type="file" id="file" accept=".json"><textarea id="draft" aria-label="JSON" rows="9"></textarea>
+<button id="apply" class="primary" data-t="Load grid|载入网格"></button><div id="bad" role="alert"></div></div></dialog>
+<script type="module" src="./app.mjs"></script>
+</html>
